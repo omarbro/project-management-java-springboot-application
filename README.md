@@ -101,7 +101,41 @@ PostgreSQL must be running, because `DemoApplicationTests` starts the full appli
 ## Project Structure
 
 ```
-(paste the structure block from my previous message here)
+demo/
+├── src/main/java/com/example/demo/
+│   ├── DemoApplication.java              # Application entry point
+│   ├── config/
+│   │   ├── SecurityConfig.java           # Spring Security rules, login and logout
+│   │   └── PasswordConfig.java           # BCrypt password encoder
+│   ├── controller/
+│   │   ├── LoginController.java          # Home page and login page
+│   │   ├── RegCont.java                  # User registration
+│   │   ├── ProjectController.java        # Project pages: list, filter, add, edit, delete, PDF report
+│   │   ├── ProjectRestController.java    # REST API: GET /api/v1/projects (JSON)
+│   │   └── UserApiController.java        # Page that shows user data from the public reqres.in API
+│   ├── dto/
+│   │   └── ProjectResponse.java          # JSON shape of the projects API, without emails or passwords
+│   ├── model/
+│   │   ├── Project.java                  # Project entity
+│   │   ├── User.java                     # User entity
+│   │   └── Report.java                   # Data for the PDF report
+│   ├── repository/
+│   │   ├── ProjectRepository.java        # Database access for projects
+│   │   └── UserRepository.java           # Database access for users
+│   └── service/
+│       ├── ProjectService.java           # Business logic for projects
+│       ├── UserService.java              # User registration and password hashing
+│       ├── CustomUserDetailsService.java # Loads users from the database for login
+│       └── ReportService.java            # PDF report generation with JasperReports
+├── src/main/resources/
+│   ├── templates/                        # Thymeleaf HTML pages
+│   ├── projectreport.jrxml               # JasperReports report layout
+│   └── application.properties            # App and database configuration
+├── src/test/java/com/example/demo/
+│   ├── DemoApplicationTests.java         # Checks that the application context starts
+│   └── controller/
+│       └── ProjectRestControllerTest.java # Checks the projects API never exposes emails or passwords
+└── pom.xml                               # Maven dependencies
 ```
 
 ## Roadmap
