@@ -1,62 +1,56 @@
 # Project Management System
 
-A full-stack web application for managing projects and team members, built with **Java Spring Boot** and **PostgreSQL**. Users can create, track, and manage projects, assign team members, filter projects by date range, and generate downloadable PDF reports.
-
+A web application for managing projects and team members, built with Java, Spring Boot and PostgreSQL. Users can create, edit and delete their own projects, assign team members, filter projects by date range and download PDF reports.
 
 ## Features
 
-- **User Registration & Authentication** — Sign up for a new account, then log in / log out with session management
-- **Project Management** — Full CRUD operations (Create, Read, Update, Delete) for projects
-- **Team Members** — Assign multiple users to a project
-- **Date Range Filtering** — View projects within a specific start and end date
-- **PDF Report Generation** — Generate and download project reports as PDF files (powered by JasperReports)
-- **REST API** — Endpoints that serve project and user data as JSON
-- **Authentication-protected pages** — Project data is only accessible to logged-in users
-
+- Registration and login with Spring Security. Passwords are hashed with BCrypt.
+- All pages need login, except the login and register pages.
+- Create, read, update and delete projects. Only the owner can edit or delete a project.
+- Assign several users to a project as members.
+- Filter projects by start and end date.
+- Download a project report as a PDF, made with JasperReports.
+- REST API: `GET /api/v1/projects` returns projects as JSON. It returns member names only, never emails or passwords.
+- CSRF protection on all forms. Logout and delete use POST.
 
 ## Tech Stack
 
-Backend - Java, Spring Boot 2.7.8 
-Database - PostgreSQL 
-ORM - Spring Data JPA / Hibernate 
-Frontend - Thymeleaf, HTML, CSS 
-Reporting - JasperReports 
-API - Spring Web (REST controllers, JSON)
-Build Tool - Maven 
+- Backend: Java, Spring Boot 2.7.8, Spring Security
+- Database: PostgreSQL, Spring Data JPA, Hibernate
+- Frontend: Thymeleaf, HTML, CSS, Bootstrap
+- Reporting: JasperReports
+- Testing: JUnit 5, Mockito, MockMvc, Spring Security Test
+- Build: Maven
 
----
+## Screenshots
 
-## 📸 Screenshots
-
-### Projects Dashboard
-The main dashboard listing all projects with details, members, and date-range filtering.
+### Projects
+All projects with members and a date range filter. Edit and Delete show only for the owner.
 
 ![Projects List](screenshots/project_list.png)
 
 ### Create a New Project
-Form to add a new project with name, dates, status, and team members.
+Form to add a project with name, dates, status and team members.
 
 ![Create Project](screenshots/create_project.png)
 
 ### PDF Report
-Generated project report, downloadable as a PDF (built with JasperReports).
+Project report downloaded as a PDF.
 
 ![Project Report](screenshots/report.png)
 
-### Login
-Authenticated user landing page.
+### Welcome Page
+The page a user sees after logging in.
 
-![Login](screenshots/dashboard.png)
+![Welcome](screenshots/dashboard.png)
 
 ## Getting Started
 
 ### Prerequisites
 
-Make sure you have these installed:
-
-- **Java 17+** (tested with Java 23)
-- **PostgreSQL 16**
-- **Maven** (or use the included Maven wrapper `./mvnw`)
+- Java 17 or newer. Tested with Java 23.
+- PostgreSQL 16
+- Maven, or the included Maven wrapper `./mvnw`
 
 ### Setup
 
@@ -80,7 +74,7 @@ CREATE DATABASE "projMan";
 
 **3. Configure the database connection**
 
-Open `src/main/resources/application.properties` and update the username/password to match your PostgreSQL setup:
+Open `src/main/resources/application.properties` and set your PostgreSQL username and password:
 
 ```properties
 spring.datasource.url=jdbc:postgresql://localhost:5432/projMan
@@ -94,47 +88,37 @@ spring.datasource.password=your_password
 ./mvnw spring-boot:run
 ```
 
-**5. Open in your browser**
+Then open http://localhost:8080 and register a new user.
 
-```
-http://localhost:8080
+### Running the tests
+
+```bash
+./mvnw clean test
 ```
 
----
+PostgreSQL must be running, because `DemoApplicationTests` starts the full application. The controller tests use MockMvc and a mocked repository, so they need no database.
 
 ## Project Structure
 
 ```
-```
-demo/
-├── src/main/java/com/example/demo/
-│   ├── DemoApplication.java          # Application entry point
-│   ├── LoginController.java          # Handles login / logout
-│   ├── RegCont.java                  # Handles user registration
-│   ├── ProjectController.java        # Web pages for projects & reports
-│   ├── ProjectRestController.java    # REST API for projects (JSON)
-│   ├── ProjectService.java           # Business logic for projects
-│   ├── ProjectRepository.java        # Database access for projects
-│   ├── UserApiController.java        # REST API for users (JSON)
-│   ├── UserService.java              # Business logic for users
-│   ├── UserRepository.java           # Database access for users
-│   ├── ReportService.java            # PDF report generation
-│   ├── Project.java                  # Project data model
-│   ├── Report.java                   # Report data model
-│   └── User.java                     # User data model
-├── src/main/resources/
-│   ├── templates/                    # Thymeleaf HTML pages
-│   └── application.properties        # App & database configuration
-└── pom.xml                           # Maven dependencies
-```
+(paste the structure block from my previous message here)
 ```
 
----
+## Roadmap
 
-## 👤 Author
+Fixes and improvements planned next:
+
+- Registering with a username that already exists shows a clear error instead of a 500 page.
+- Forms accept only the fields they should, using form DTOs with validation.
+- Business logic and ownership checks move from controllers to the service layer.
+- Shared navbar as one Thymeleaf fragment, and old commented-out code removed.
+- More tests: service unit tests, security tests and repository tests with Testcontainers.
+- Docker, GitHub Actions CI and deployment to AWS.
+
+## Author
 
 **Omar Been Hasib**
 MSc in Software Engineering, University of Oulu, Finland
 
-- Email: adonomar02@gmail.com
+- Email: hasib.omarbeen@gmail.com
 - GitHub: [@omarbro](https://github.com/omarbro)
