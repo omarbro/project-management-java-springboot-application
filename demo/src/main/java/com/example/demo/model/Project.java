@@ -3,7 +3,6 @@ package com.example.demo.model;
 import javax.persistence.*;
 import java.sql.Date;
 import java.util.List;
-import java.util.Set;
 
 @Entity
 @Table(name="projects")
@@ -11,10 +10,6 @@ public class Project {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
-
-//    @ManyToOne
-//    @JoinColumn(name="user_id", nullable = false)
-//    User user;
 
     @Column(name="projectName",nullable=false)
     private String projectName;
@@ -45,13 +40,7 @@ public class Project {
     public void setId(long id) {
         this.id = id;
     }
-//    public User getUser() {
-//        return user;
-//    }
-//
-//    public void setUser(User user) {
-//        this.user = user;
-//    }
+
     public String getProjectName() {
         return projectName;
     }

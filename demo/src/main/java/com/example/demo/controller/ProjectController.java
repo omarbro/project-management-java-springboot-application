@@ -15,20 +15,21 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-import javax.servlet.http.HttpSession;
 import java.io.FileNotFoundException;
 import java.security.Principal;
 import java.text.ParseException;
-import java.text.SimpleDateFormat;
 import java.util.*;
-import java.util.spi.CalendarNameProvider;
 import org.springframework.http.ResponseEntity;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Controller
 public class ProjectController {
+
+    private static final Logger log = LoggerFactory.getLogger(ProjectController.class);
+
     @Autowired
     private ProjectRepository projRepo;
 
@@ -45,8 +46,6 @@ public class ProjectController {
     public String showProjects(Model model) throws ParseException {
         Date startDate;
         Date endDate;
-
-//        if(start == null || end == null){
             Calendar calendar= Calendar.getInstance();
             int curMonth=calendar.get(calendar.MONTH);
             int curYear=calendar.get(calendar.YEAR);
@@ -56,43 +55,18 @@ public class ProjectController {
             startDate=calendar.getTime();
             calendar.set(Calendar.DAY_OF_MONTH, calendar.getActualMaximum(Calendar.DAY_OF_MONTH));
             endDate=calendar.getTime();
-//        }
-//        else{
-//            SimpleDateFormat dateFormat=new SimpleDateFormat("MM/dd/yyyy");
-//            try{
-//                startDate=dateFormat.parse(start);
-//                endDate=dateFormat.parse(end);
-//            }catch (ParseException e){
-//                String err="Your Date input is not valid";
-//                return err;
-//            }
-//            }
-//        if(session.getAttribute("userName") != null) {
+
             List<Project> projects = projService.allProjects(startDate, endDate, startDate, endDate);
-            System.out.println(projects);
             model.addAttribute("projects", projects);
             return "projects";
-//        }else {
-//            return "redirect:/login";
-//        }
-    }
 
-//    @GetMapping("/reportDate")
-//    public String projectsDateRange(HttpSession session){
-//        if(session.getAttribute("userName") != null){
-//            return "reportByDate";
-//        }else{
-//            return "redirect:/login";
-//        }
-//
-//    }
+    }
 
     @GetMapping("/projectsFilter")
     public String projectsFilter(Model model, @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd") Date start,
                                  @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd") Date end) throws ParseException{
 
             List<Project> projects=projService.allProjects(start,end,start,end);
-            System.out.println(projects);
             model.addAttribute("projects",projects);
             return "projects";
     
@@ -136,6 +110,8 @@ public class ProjectController {
             return "redirect:/projects";
         }
         if (!existProject.getProjectOwner().equals(principal.getName())){
+            log.warn("User {} tried to update project {} owned by {}",
+                principal.getName(), existProject.getId(), existProject.getProjectOwner());
             return "redirect:/projects";
         }
         if(!memberList.isEmpty()){
@@ -174,6 +150,8 @@ public class ProjectController {
             return "redirect:/projects";
         }
         if (!project.getProjectOwner().equals(principal.getName())){
+            log.warn("User {} tried to delete project {} owned by {}", 
+                principal.getName(), id, project.getProjectOwner());
             return "redirect:/projects";
         }
         projRepo.delete(project);
@@ -184,41 +162,6 @@ public class ProjectController {
     public String reportDate() {
         return "reportByDate";
     }
-     /*    @GetMapping("/report/{format}")
-         public String generateReport( @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd") Date start,
-                                      @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd") Date end, @PathVariable("format") String format, HttpSession session) throws FileNotFoundException, JRException {
-             System.out.println(format);
-            List<Project> projects=projService.allProjects(start,end,start,end);
-             List<Report> reportProjects = new ArrayList<Report>();
-
-             for(Project project: projects){
-                 Report report=new Report();
-                 report.setId(project.getId());
-                 report.setProjectName(project.getProjectName());
-                 report.setProjectIntro(project.getProjectIntro());
-                 report.setStatus(project.getStatus());
-                 report.setProjectOwner(project.getProjectOwner());
-                 report.setStartDateTime(project.getStartDateTime());
-                 report.setEndDateTime(project.getEndDateTime());
-
-
-                 if (project.getProjectMembers() != null){
-                     List<String> memberList= new ArrayList<String>();
-                     for (User member: project.getProjectMembers()){
-                         memberList.add(member.getUserName());
-                     }
-                     report.setProjectMembers(memberList);
-                 }
-
-                 reportProjects.add(report);
-             }
-            if(session.getAttribute("userName") != null){
-                return reportService.exportReport(reportProjects, format);
-            }else{
-                return "redirect:/login";
-             }
-
-        } */
 
         @GetMapping("/report/{format}")
         public ResponseEntity<byte[]> generateReport(@RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd") Date start,

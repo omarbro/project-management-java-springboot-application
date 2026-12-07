@@ -1,11 +1,8 @@
 package com.example.demo.dto;
 
-import javax.print.DocFlavor.STRING;
-
 import com.example.demo.model.Project;
 import com.example.demo.model.User;
 import java.sql.Date;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
