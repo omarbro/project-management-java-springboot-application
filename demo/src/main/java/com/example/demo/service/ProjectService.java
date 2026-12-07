@@ -15,9 +15,7 @@ public class ProjectService {
     public List<Project> allProjects(Date startDate, Date endDate, Date sDate, Date eDate){
         List<Project> list1=projRepo.findByStartDateTimeBetweenOrEndDateTimeBetween(startDate,endDate,sDate,eDate);
         List<Project> list2=projRepo.findByStartDateTimeBeforeAndEndDateTimeAfter(startDate, endDate);
-//        List<Project> list3=projRepo.findByEndDateTimeBetween(startDate,endDate);
         list1.addAll(list2);
-//        list1.addAll(list3);
         return list1;
     }
 
