@@ -22,9 +22,14 @@ import java.util.*;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Controller
 public class ProjectController {
+
+    private static final Logger log = LoggerFactory.getLogger(ProjectController.class);
+
     @Autowired
     private ProjectRepository projRepo;
 
@@ -52,7 +57,6 @@ public class ProjectController {
             endDate=calendar.getTime();
 
             List<Project> projects = projService.allProjects(startDate, endDate, startDate, endDate);
-            System.out.println(projects);
             model.addAttribute("projects", projects);
             return "projects";
 
@@ -63,7 +67,6 @@ public class ProjectController {
                                  @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd") Date end) throws ParseException{
 
             List<Project> projects=projService.allProjects(start,end,start,end);
-            System.out.println(projects);
             model.addAttribute("projects",projects);
             return "projects";
     
@@ -107,6 +110,8 @@ public class ProjectController {
             return "redirect:/projects";
         }
         if (!existProject.getProjectOwner().equals(principal.getName())){
+            log.warn("User {} tried to update project {} owned by {}",
+                principal.getName(), existProject.getId(), existProject.getProjectOwner());
             return "redirect:/projects";
         }
         if(!memberList.isEmpty()){
@@ -145,6 +150,8 @@ public class ProjectController {
             return "redirect:/projects";
         }
         if (!project.getProjectOwner().equals(principal.getName())){
+            log.warn("User {} tried to delete project {} owned by {}", 
+                principal.getName(), id, project.getProjectOwner());
             return "redirect:/projects";
         }
         projRepo.delete(project);
