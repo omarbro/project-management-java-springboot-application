@@ -1,5 +1,7 @@
 # Project Management System
 
+[![CI](https://github.com/omarbro/project-management-java-springboot-application/actions/workflows/ci.yml/badge.svg)](https://github.com/omarbro/project-management-java-springboot-application/actions/workflows/ci.yml)
+
 A web application for managing projects and team members, built with Java, Spring Boot and PostgreSQL. Users can create, edit and delete their own projects, assign team members, filter projects by date range and download PDF reports.
 
 ## Features
