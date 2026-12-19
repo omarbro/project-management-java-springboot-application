@@ -7,33 +7,8 @@
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
-    <a class="navbar-brand" href="/">My Website</a>
-    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav">
-            <li class="nav-item">
-                <a class="nav-link" href="/projects"><b>All Projects</b></a>
-            </li>
+<nav th:replace="~{navbar :: navbar}"></nav>
 
-            <li class="nav-item">
-                <a class="nav-link" href="/userdata/2"><b>Api-UserData</b></a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="api/v1/projects"><b>Api-Projects</b></a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="/reportDate"><b>Report</b></a>
-            </li>
-            <li class="nav-item">
-                <form th:action="@{/logout}" method="post" class="d-inline"><button type="submit" class="btn btn-link nav-link"><b>Logout</b></button></form>
-            </li>
-
-        </ul>
-    </div>
-</nav>
 <div class="container">
     <div class="row mt-5">
         <div class="col-md-6 offset-md-3">
